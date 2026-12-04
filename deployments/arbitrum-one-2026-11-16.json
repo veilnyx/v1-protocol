@@ -32,9 +32,10 @@
     "verifierTransact84": "0x81308737bab3e7f5a2aaa685660c9cd27ec9e52b"
   },
   "roles": {
-    "owner": "0xa285717BfD608468566bfBda742b56b1177494f7",
-    "ownerNote": "Hardware wallet, same owner as the Ethereum and HyperEVM 999 pools. The deployer holds no role.",
-    "pauser": "0x50887b9a36E734cF861FE236fA6b4bE68D205113",
+    "owner": "0xb55E687279DfF8F48498f53F3BF7cF82F26e13d3",
+    "ownerNote": "Transferred from the hardware wallet 0xa285717BfD608468566bfBda742b56b1177494f7 (still the owner of the Ethereum and HyperEVM 999 pools) via transferOwnership in tx 0x1d0856da7adba215342c689a6d1eb5f0c6161c315804810aa5612aaeee0b7940 (block 530105801, 2026-12-04). Same address as the pauser. The deployer holds no role.",
+    "pauser": "0xb55E687279DfF8F48498f53F3BF7cF82F26e13d3",
+    "pauserNote": "Set by the owner via setPauser in tx 0x7fd0cadea597cb83968154d63c3e3341dc28340d263575f7caa8e582d70e1be6 (block 530093249, 2026-12-04). Replaces the deploy-time pauser 0x50887b9a36E734cF861FE236fA6b4bE68D205113.",
     "deployer": "0x2FacDB4594794F7286a0F5a00BFa32c42972770C"
   },
   "revokers": [
@@ -95,6 +96,6 @@
   },
   "notes": [
     "Pool, libraries and the nine verifiers are byte-identical to the build of v1-protocol main 09ea1cb (incl. metadata); verifiers are the Ethereum mainnet ceremony verifiers. Checked with script/arbitrum/verify-deployment.sh.",
-    "Arbiscan source verification is still pending (needs an Etherscan V2 API key)."
+    "Arbiscan source verified 2026-12-04: pool implementation, PoolProxy (linked to the implementation), the six logic libraries, Hasher, Verifier router, Gateway, Paymaster, AdaptorHandler and the nine ceremony verifiers. PoseidonT3/T4/T5 cannot be source-verified: they are circomlibjs bytecode (src/poseidon/t*.txt) with no Solidity source."
   ]
 }
